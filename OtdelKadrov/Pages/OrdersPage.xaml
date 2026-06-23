@@ -1,0 +1,93 @@
+﻿<Page x:Class="OtdelKadrov.Pages.OrdersPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignWidth="800" d:DesignHeight="600"
+      Title="Приказы">
+
+    <Page.Resources>
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2ECC71"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="80"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3" BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#27AE60"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок страницы -->
+        <TextBlock Grid.Row="0" Text="Управление приказами" FontSize="20" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <!-- Панель фильтрации -->
+        <Border Grid.Row="1" Background="White" CornerRadius="5" Padding="10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Тип приказа:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="OrderTypeFilterCombo" Grid.Column="1" Width="120" Height="25" Margin="0,0,10,0"/>
+
+                <TextBlock Grid.Column="2" Text="Период:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <DatePicker x:Name="StartDateFilterPicker" Grid.Column="3" Width="100" Height="25"/>
+                <TextBlock Grid.Column="4" Text="-" VerticalAlignment="Center" Margin="5,0"/>
+                <DatePicker x:Name="EndDateFilterPicker" Grid.Column="5" Width="100" Height="25"/>
+            </Grid>
+        </Border>
+
+        <!-- Таблица приказов -->
+        <DataGrid x:Name="OrdersGrid" Grid.Row="2" AutoGenerateColumns="False" SelectionMode="Single" IsReadOnly="True"
+                  AlternatingRowBackground="#F2F2F2" HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Номер приказа" Binding="{Binding OrderNumber}" Width="120"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding OrderType}" Width="80"/>
+                <DataGridTextColumn Header="Дата приказа" Binding="{Binding OrderDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                <DataGridTextColumn Header="Дата вступления" Binding="{Binding EffectiveDate, StringFormat=dd.MM.yyyy}" Width="100"/>
+                <DataGridTextColumn Header="Кем создан" Binding="{Binding CreatedByUser}" Width="150"/>
+                <DataGridCheckBoxColumn Header="Подписан" Binding="{Binding IsSigned}" Width="70"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Панель действий -->
+        <Border Grid.Row="3" Background="White" CornerRadius="5" Padding="10" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="CreateButton" Content="Создать" Style="{StaticResource ActionButtonStyle}" Width="80"/>
+                <Button x:Name="ViewButton" Content="Просмотр" Style="{StaticResource ActionButtonStyle}" Width="80"/>
+                <Button x:Name="SignButton" Content="Подписать" Style="{StaticResource ActionButtonStyle}" Width="80"/>
+                <Button x:Name="PrintOrderButton" Content="Печать" Style="{StaticResource ActionButtonStyle}" Width="80"/>
+                <Button x:Name="RefreshButton" Content="Обновить" Style="{StaticResource ActionButtonStyle}" Width="80"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

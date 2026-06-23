@@ -1,0 +1,123 @@
+﻿<Window x:Class="OtdelKadrov.Dialogs.UserDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Пользователь системы" Height="556" Width="480" 
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2ECC71"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="3" BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#27AE60"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="TitleText" Grid.Row="0" Text="Добавление пользователя" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <GroupBox Header="Учётные данные" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Логин:" VerticalAlignment="Center" FontWeight="Bold"/>
+                        <TextBox x:Name="LoginBox" Grid.Row="0" Grid.Column="1" Height="25"/>
+
+                        <TextBlock x:Name="PasswordLabel" Grid.Row="1" Grid.Column="0" Text="Пароль:" VerticalAlignment="Center" FontWeight="Bold"/>
+                        <PasswordBox x:Name="PasswordBox" Grid.Row="1" Grid.Column="1" Height="25"/>
+
+                        <TextBlock x:Name="ConfirmLabel" Grid.Row="2" Grid.Column="0" Text="Подтверждение:" VerticalAlignment="Center" FontWeight="Bold"/>
+                        <PasswordBox x:Name="ConfirmPasswordBox" Grid.Row="2" Grid.Column="1" Height="25"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox Header="Привязка к сотруднику" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Сотрудник:" VerticalAlignment="Center" FontWeight="Bold"/>
+                        <ComboBox x:Name="EmployeeCombo" Grid.Row="0" Grid.Column="1" Height="25" 
+                                  DisplayMemberPath="FullName" SelectedValuePath="EmployeeID"
+                                  SelectionChanged="EmployeeCombo_SelectionChanged"
+                                  ToolTip="Выберите сотрудника для привязки"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="ФИО:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="FullNameBox" Grid.Row="1" Grid.Column="1" Height="25" IsReadOnly="True" Background="#F0F0F0"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Email:" VerticalAlignment="Center"/>
+                        <TextBox x:Name="EmailBox" Grid.Row="2" Grid.Column="1" Height="25" IsReadOnly="True" Background="#F0F0F0"/>
+                    </Grid>
+                </GroupBox>
+
+                <GroupBox Header="Права доступа">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Роль:" VerticalAlignment="Center" FontWeight="Bold"/>
+                        <ComboBox x:Name="RoleCombo" Grid.Row="0" Grid.Column="1" Height="25" 
+                                  DisplayMemberPath="RoleName" SelectedValuePath="RoleID"/>
+
+                        <CheckBox x:Name="IsActiveCheckBox" Grid.Row="1" Grid.Column="1" 
+                                  Content="Пользователь активен" IsChecked="True" Margin="0,5,0,0"/>
+                    </Grid>
+                </GroupBox>
+
+                <TextBlock x:Name="InfoText" Text="Для новых пользователей пароль будет установлен: 123456" 
+                           FontSize="11" Foreground="#7F8C8D" Margin="0,10,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="SaveButton" Content="Сохранить" Style="{StaticResource ActionButtonStyle}" Width="100"/>
+            <Button x:Name="CancelButton" Content="Отмена" Background="#95A5A6" Foreground="White" Width="100" Height="30" Margin="10,0,0,0" Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>
